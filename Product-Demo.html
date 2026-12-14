@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProductSnap</title>
+  <style>
+  
+ 
+
+html {
+     
+	font-size: 16px;
+    -webkit-text-size-adjust: none;
+    -moz-text-size-adjust: none;
+    text-size-adjust: none;
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+}	 
+
+html.firefox {
+    font-size: 15px;
+}
+
+ body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Prevents double scrolling bars */
+  background-color: #121212; /* Dark background to make images pop */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  
+  margin: 0;
+  line-height: 1.2;
+  background-color: white;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 1. Main Scroll Container */
+.scroll-container {
+  width: 100%;
+  height: 100dvh;                 /* Fills the exact height of the screen */
+  overflow-y: scroll;            /* Allows vertical scrolling */
+  scroll-snap-type: y mandatory;  /* Forces the container to snap to items */
+  scroll-behavior: smooth;
+  
+  /* Hide standard scrollbars for an app-like look */
+/*  -ms-overflow-style: none; */ /* IE and Edge */
+/*   scrollbar-width: none;  */    /* Firefox */
+}
+
+/* Hide webkit scrollbar for Chrome, Safari, and Opera */
+/*  .scroll-container::-webkit-scrollbar {  */ 
+/*  display: none;  */ 
+/* }  
+
+/* 2. Individual Image Wrapper */
+.image-wrapper {
+  width: 100%;
+ height: 100vh;
+    height: 100dvh;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 1vh 3vw 2vh 3vw;
+	 padding-bottom: calc(5vh + env(safe-area-inset-bottom));
+  scroll-snap-align: center;      /* Snaps the center of this element to the center of the screen */
+  scroll-snap-stop: always;       /* Forces users to stop at each image instead of skipping past */
+  
+  /* Flexbox configurations to center content inside the wrapper */
+  display: flex;
+  flex-direction: column;
+ /* justify-content: center;  */  
+  align-items: center;     
+ /* padding: 15px;  */  
+  position: relative;
+ border: 0.1vw solid black;
+ 
+ 
+ 
+}
+
+
+
+/* Caption overlay text */
+.caption {
+  color: #ffffff;
+  margin-top: 15px;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+  .text-dock {
+        flex: 1; /* Text takes up 1/3 of the width */
+        height: 100vh;
+        border-top: none;
+        border-left: 1px solid #222;
+      }
+
+      .text-content {
+        padding: 3rem;
+      }
+
+      .text-content h2 {
+        font-size: 2rem;
+      }
+
+      .text-content p {
+        font-size: 1.1rem;
+      }
+	  
+	   /* 2. Dedicated Text Dock */
+    .text-dock {
+      height: 35vh; /* Fixed height at the bottom on mobile */
+      background-color: #111;
+      border-top: 1px solid #222;
+      position: relative;
+      overflow: hidden;
+    }
+	  
+	   /* Wrapper that slides up/down inside the dock */
+    .text-track {
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+	  
+	  .headertext {
+
+font-size: clamp(0.9rem, 1.4vw, 1.5rem);
+ font-weight: 700;
+ font-style: italic;
+ color: white;
+ top: 20vh;
+ }
+	  
+	  /* Base styles shared by both text docks */
+.text-dock-top, 
+.text-dock-bottom {
+  height: 35vh; 
+  background-color: #111;
+  position: relative;
+  overflow: hidden;
+}
+	  /* Borders based on placement */
+.text-dock-top {
+  color: white;
+ /* border-bottom: 1px solid #222;  */
+}
+
+.text-dock-bottom {
+  border-top: 1px solid #222;
+}
+
+ a:link {
+color: green;
+text-decoration: none;
+}
+a:visited {
+color: pink;
+text-decoration: none;
+}
+a:hover {
+color: red;
+text-decoration: underline;
+}
+a:active {
+color: yellow;
+text-decoration: underline;
+}
+
+.gap1vh {
+  min-height: 1.0dvh;  /* or any size you want; mobile = desktop */
+} 
+.gap2vh {
+  min-height: 2.0dvh;  /* or any size you want; mobile = desktop */
+}   
+.gap3vh {
+  min-height: 3.0dvh;  /* or any size you want; mobile = desktop */
+}     
+.gap4vh {
+  min-height: 4.0dvh;  /* or any size you want; mobile = desktop */
+}     
+.gap5vh {
+  min-height: 5.0dvh;  /* or any size you want; mobile = desktop */
+} 
+.gap6vh {
+  min-height: 6.0dvh;  /* or any size you want; mobile = desktop */
+}  
+.gap8vh {
+  min-height: 8.0dvh;  /* or any size you want; mobile = desktop */
+}              
+.container-flex {
+            border: 0px solid white;
+            display: flex;
+            justify-content: center; 
+            flex-direction: column; 			
+            align-items: center;
+       /*   position: absolute;   */
+	   /*	top: 2dvh;            */	
+            width: 98%;
+            margin: 0 auto;	
+            border: 0px solid red;
+            			
+	        }
+		
+	
+
+.call-btn {
+ 
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  /* gap: 2px;   */
+  gap: 2px;
+/* background-color: #25D366; */
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 20px;
+  font-weight: bold;
+ /* padding: 14px 22px;  */
+  padding: 2px 4px;
+/*  border-radius: 50px;   */
+  border-radius: 0
+  px;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  z-index: 9999;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  height: 5vh;
+}
+
+.call-btn:hover {
+  background-color: #1ebe5d;
+  transform: scale(1.05);
+}
+
+.call-icon {
+  font-size: 20px;
+}
+
+@media (min-width: 1024px) {
+  .call-btn {
+    bottom: 30px;
+    right: 30px;
+  }
+}
+
+/* Style inputs */
+input[type=text], select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  margin-top: 6px;
+  margin-bottom: 16px;
+  resize: vertical;
+}
+
+input[type=submit] {
+  background-color: #04AA6D;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  cursor: pointer;
+}
+
+input[type=submit]:hover {
+  background-color: #45a049;
+}
+
+/* Style the container/contact section */
+.container {
+  border-radius: 5px;
+  background-color: #f2f2f2;
+  padding: 10px;
+}
+
+/* Create two columns that float next to eachother */
+.column {
+  float: left;
+  width: 50%;
+  margin-top: 6px;
+  padding: 20px;
+}
+
+/* Clear floats after the columns */
+.row:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.tile {
+    background: linear-gradient(to bottom, 
+                          rgba(0, 0, 0, 0), 
+                          rgba(0, 0, 0, 0.5));
+            background-repeat: repeat;
+            background-size: 200px;
+            background-position: center;
+            background-color: #b5dc89;
+}
+
+.tile:hover {
+    transform: scale(1.05);
+}
+
+
+ /* Smooth blinking animation */
+  @keyframes smoothBlink {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.3; } /* Dim instead of disappearing for smoothness */
+    100% { opacity: 1; }
+  }
+
+  .smoothBlink {
+    font-size: .7rem;
+    color: #ffffcc;
+    animation: smoothBlink 1s ease-in-out; /* 1s per cycle */
+    animation-iteration-count: 8; /* Runs for 8 cycles = 8 seconds */
+  }
+/* Responsive layout - when the screen is less than 600px wide, make the two columns stack on top of each other instead of next to each other */
+@media screen and (max-width: 600px) {
+  .column, input[type=submit] {
+    width: 100%;
+    margin-top: 0;
+  }
+}
+
+
+/* ==========================================
+   DESKTOP OPTIMIZATIONS (Screens wider than 768px)
+   ========================================== */
+@media (min-width: 769px) {
+
+
+.scroll-container-gal {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 0px;
+  padding: 0px;
+  height: 28dvh;
+  border: 0px solid red;
+  width: 63%;
+}
+.scroll-card {
+  flex: 0 0 100%; /* Shows 80% of the card, hinting that more content exists */
+  scroll-snap-align: start;
+  border: 0px solid green;
+}
+.scroll-card img {
+  width: 100%;
+  border-radius: 2px;
+  border: 0px solid yellow;
+}
+
+.container-flex-row-top {
+            border: 0px solid white;
+            display: flex;
+            justify-content: center; 
+            flex-direction: row; 			
+            align-items: center;  
+            border: 0px solid red;	
+            margin: 0 auto; 
+            width: 60%;          	
+	        }	
+.container-flex-row-bottom {
+            border: 0px solid white;
+            display: flex;
+            justify-content: center; 
+            flex-direction: row; 			
+            align-items: center;  
+            border: 0px solid red;	
+            margin: 0 auto; 
+            width: 45%;          	
+	        }				
+
+.custom-table {
+    border-collapse: collapse;
+    table-layout: fixed; /* VERY IMPORTANT for percentage widths */
+    width: 94%;
+    font-family: Arial, sans-serif;
+    
+    margin-left: 1.0vw; 
+    margin-right: 0.0vw; 
+    border: 0.0vw solid grey; /* Light grey borders */
+  /*  background-color: #7a7a52;  */      
+}   
+
+ .txt1font {
+    font-size: 1.1rem;
+}
+.firefox .txt1font {
+    font-size: 1.0rem;
+}
+.safari .txt1font {
+    font-size: 1.0rem;
+}
+.chrome .txt1font,
+.edge .txt1font,
+.opera .txt1font {
+    font-size: 1.1rem;
+}	
+
+ .txt2font {
+    font-size: 1.0rem;
+}
+.firefox .txt2font {
+    font-size: 0.8rem;
+}
+.safari .txt2font {
+    font-size: 0.8rem;
+}
+.chrome .txt2font,
+.edge .txt2font,
+.opera .tx2font {
+    font-size: 1.0rem;
+}	
+
+ .txt3font {
+    font-size: 0.8rem;
+}
+.firefox .txt3font {
+    font-size: 0.9rem;
+}
+.safari .txt3font {
+    font-size: 0.9rem;
+}
+.chrome .txt3font,
+.edge .txt3font,
+.opera .txt3font {
+    font-size: 0.8rem;
+}	
+
+
+.headerfont {
+    font-size: 1rem;
+}
+.firefox .headerfont {
+    font-size: 1rem;
+}
+.safari .headerfont {
+    font-size: 1rem;
+}
+.chrome .headerfont,
+.edge .headerfont,
+.opera .headerfont {
+    font-size: 1rem;
+}	
+
+.pwefont {
+    font-size: 1rem;
+}
+.firefox .pwefont {
+    font-size: 1rem;
+}
+.safari .pwefont {
+    font-size: 1rem;
+}
+.chrome .pwefont,
+.edge .pwefont,
+.opera .pwefont {
+    font-size: 1rem;
+}	
+. preweight {
+  font-weight: 100;
+}				
+
+  /* Restrict the width on ultra-wide desktop monitors so vertical photos don't stretch */
+  .scroll-container {
+    max-width: 600px; /* Limits the viewable column to a realistic mobile-app ratio on desktop */
+    margin: 0 auto;   /* Perfectly centers the app container on your monitor */
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+   
+  }  
+  
+  
+  
+ 
+  
+   .w1a-img1 {
+  max-width: 75%;
+  max-height: 40vh;              /* Leaves room for padding and captions */
+  object-fit: contain;           /* Keeps the photo aspect ratio intact without cropping */
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease;
+  border: 0px solid red;     
+  }
+  
+   
+        .common-attr-lnk {
+		    font-size: clamp(0.4rem, 0.9vw, 1.0rem);           
+            font-weight: 700;
+            color: #b0b0b8;
+            margin: 8px 0 0 0;
+			color: #ffffcc;
+		/*	background-color: black;   */
+			text-align: center;
+		/*	position: absolute;  */
+			padding: 0.2vw;			
+        }
+		
+      
+	  .w1-txt-1 {  
+            font-size: 1.2rem;	  
+		    text-decoration: underline;
+			color: white;
+			margin: 0 auto;
+			width: 40%;
+           	
+        }
+	        
+    
+     .w3-txt-2 { 
+            /* font-size: .6rem;   */		
+			border: 0.5px solid green;
+			text-align: center;
+			margin: 0 auto; 
+			color: white;
+			font-weight: 200;
+        }
+		
+	
+	
+		.ul-cls {
+      
+	  width: 40%;
+	  color: white;
+	/*  font-size: .7rem; */
+	  margin: 0 auto;
+      }	
+     
+      .ul-cls-rvw {
+       list-style-type: none; text-align: left;
+	   width: 90%;
+	   text-align: left;
+	    color: white;	
+      }	
+	  
+	   .ul-cls-rvw li {
+       font-weight: normal; 	 
+      }	
+      
+      .only-for-mobiles-flower {
+      display: none;     
+     }	
+       .only-for-desktops-arrows {
+      display: block;
+      position: absolute;
+	  top: 84vh;
+	  font-size: clamp(0.8rem, 1.1vw, 1.2rem);
+	  color: white;
+	   padding: 2px 12px;
+    border-radius: 8px;
+    background: #263238;
+	  height: 7vh;
+     }	
+	 
+	 .only-for-mobiles-slide {
+      display: none;      
+     }	 
+	 .mobile-swipe-message {
+        display: none;  
+     }	
+	 
+	 /* 2. Top Header Navigation (Dropdown Selector) */
+    .top-nav {
+      position: fixed;
+   /*   top: 20px;  */
+   /*   left: 20px;  */
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 5px 10px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;	   
+	  top: 70vh;
+	  font-size: clamp(0.6rem, 0.7vw, 0.8rem);
+	  color: white;  
+      height: 3.0vh;
+      width: 30%; 
+      margin: 0 auto;
+      display: block;	  
+    }
+    .top-nav label {
+      font-size: clamp(0.6rem, 0.7vw, 0.8rem);
+      color: #333;
+      font-weight: bold;
+    }
+    .top-nav select {
+      padding: 0.2px 2px;
+      font-size: clamp(0.5rem, 0.6vw, 0.7rem);
+      border-radius: 3px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+    }
+     
+    
+  	 
+}
+
+/* ==========================================
+   MOBILE OPTIMIZATIONS (Screens smaller than 768px)
+   ========================================== */
+@media (max-width: 769px) {
+
+.scroll-container-gal {
+  display: flex;
+  flex-direction: row;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 0px;
+  padding: 0px;
+  height: 16dvh;
+  border: 0px solid red;
+  width: 63%;
+}
+.scroll-card {
+  flex: 0 0 100%; /* Shows 80% of the card, hinting that more content exists */
+  scroll-snap-align: start;
+  border: 0px solid green;
+}
+.scroll-card img {
+  width: 100%;
+  border-radius: 2px;
+  border: 0px solid yellow;
+}
+
+
+.container-flex-row-top {
+            border: 0px solid white;
+            display: flex;
+            justify-content: center; 
+            flex-direction: row; 			
+            align-items: center;  
+            border: 0px solid red;	
+            margin: 0 auto; 
+            width: 98%;          	
+	        }	
+.container-flex-row-bottom {
+            border: 0px solid white;
+            display: flex;
+            justify-content: center; 
+            flex-direction: row; 			
+            align-items: center;  
+            border: 0px solid red;	
+            margin: 0 auto; 
+            width: 65%;          	
+	        }				
+
+.custom-table {
+    border-collapse: collapse;
+    table-layout: fixed; /* VERY IMPORTANT for percentage widths */
+    width: 94%;
+    font-family: Arial, sans-serif;
+    
+    margin-left: 1.0vw; 
+    margin-right: 0.0vw; 
+    border: 0.0vw solid grey; /* Light grey borders */
+  /*  background-color: #b3ffb3;  */    
+}   
+
+.txt1font {
+    font-size: 1.2rem;
+}
+.firefox .txt1font {
+    font-size: 1.15rem;
+}
+.safari .txt1font {
+    font-size: 1.15rem;
+}
+.chrome .txt1font,
+.edge .txt1font,
+.opera .txt1font {
+    font-size: 1.3rem;
+}	
+
+.txt2font {
+    font-size: 1.2rem;
+}
+.firefox .txt2font {
+    font-size: 1.05rem;
+}
+.safari .txt2font {
+    font-size: 1.05rem;
+}
+.chrome .txt2font,
+.edge .txt2font,
+.opera .txt2font {
+    font-size: 1.2rem;
+}
+	
+.txt3font {
+    font-size: 1.2rem;
+}
+.firefox .txt3font {
+    font-size: 0.95rem;
+}
+.safari .txt3font {
+    font-size: 0.95rem;
+}
+.chrome .txt3font,
+.edge .txt3font,
+.opera .txt3font {
+    font-size: 1.1rem;
+}	
+
+.headerfont {
+    font-size: 1.2rem;
+}
+.firefox .headerfont {
+    font-size: 1rem;
+}
+.safari .headerfont {
+    font-size: 1rem;
+}
+.chrome .headerfont,
+.edge .headerfont,
+.opera .headerfont {
+    font-size: 1.2rem;
+}	
+
+.pwefont {
+    font-size: 1rem;
+}
+.firefox .pwefont {
+    font-size: 1rem;
+}
+.safari .pwefont {
+    font-size: 1rem;
+}
+.chrome .pwefont,
+.edge .pwefont,
+.opera .pwefont {
+    font-size: 1.2rem;
+}
+. preweight {
+  font-weight: 300;
+}								
+	
+
+.w1a-img1 {
+  max-width: 75%;
+  max-height: 40vh;              /* Leaves room for padding and captions */
+  object-fit: contain;           /* Keeps the photo aspect ratio intact without cropping */
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); 
+ 
+}
+
+/* .image-wrapper top-percent-changed {  */
+/* top: 5%;    */
+ 
+/* }  */
+
+/* Individual Image Texts */
+        
+
+        .common-attr-lnk {
+            font-size: clamp(0.7rem, 2.4vw, 0.9rem);
+            font-weight: 700;
+            color: #b0b0b8;
+            margin: 8px 0 0 0;
+			color: #ffffcc;
+		/*	background-color: black;  */
+			text-align: center;
+			width: 95%;
+        }
+		
+
+/* Individual Image Texts */
+      
+		 .w1-txt-1 {  
+            font-size: 1.75rem;            
+			color: white;
+			text-decoration: underline;
+			margin: 0 auto;
+			width: 75%;
+        }
+		
+  
+     .w3-txt-2 { 
+          /*  font-size: 1rem;  */  
+			border: 0.0px solid green;
+			text-align: center;
+			margin: 0 auto; 
+			font-weight: 500;
+        }
+		
+		
+     .ul-cls {
+      text-align: left;
+	  
+	  width: 55%;
+	   color: #57afdb;
+	/*   font-size: 1rem;  */
+	   border: 0px solid red;
+	   margin: 0 auto;
+      }	 
+	  
+     
+      .ul-cls-rvw {
+       list-style-type: none; text-align: left;	   
+	   width: 94%;
+	    color: white;	
+      }	
+	  
+	   .ul-cls-rvw li {
+       font-weight: normal; 	 
+      }	
+         
+     .only-for-mobiles-flower {
+      display: none;
+      
+     }	
+     .only-for-desktops-arrows {
+      display: none;      
+     }	 
+	 .only-for-mobiles-slide {
+       display: none;      
+     }	
+
+      .mobile-swipe-message {
+       display: block;
+      position: absolute;
+	  top: 87vh;
+	  font-size: clamp(0.8rem, 1.1vw, 1.2rem);
+	  color: white;  
+      height: 5vh;
+      width: 55%; 
+      margin: 0 auto;	  
+     }	
+	 
+     #swipeHint {
+    position: fixed;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 3px;
+
+    padding: 9px 16px;
+    border-radius: 12px;
+    background: #263238;
+    color: white;
+
+    font-size: clamp(12px, 3vw, 15px);
+    white-space: nowrap;
+    z-index: 1000;
+
+    animation: hintPulse 1.5s ease-in-out infinite;
+}
+
+.swipeIcon {
+    font-size: 22px;
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.65; }
+}	
+
+/* 2. Top Header Navigation (Dropdown Selector) */
+    .top-nav {
+      position: fixed;
+   /*   top: 20px;  */
+   /*   left: 20px;  */
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 15px;
+      border-radius: 8px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 10px;	   
+	  top: 87vh;
+	  font-size: clamp(0.8rem, 1.1vw, 1.2rem);
+	  color: white;  
+      height: 4vh;
+      width: 95%; 
+      margin: 0 auto;
+      display: block;	  
+    }
+    .top-nav label {
+      font-size: 0.9rem;
+      color: #333;
+      font-weight: bold;
+    }
+    .top-nav select {
+      padding: 5px 10px;
+      font-size: 0.9rem;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      cursor: pointer;
+    }
+ 
+    
+
+  
+
+ 
+ 
+}
+  </style>
+</head>
+<body>
+ 
+  <!-- The main scrolling timeline -->
+  <div class="scroll-container"> 
+  
+    <!-- Image Wrapper 1 -->
+    <div id="Wrapper-Intoduction" class="image-wrapper">	 
+    
+	 <div class="container-flex">	 
+	 
+	 <div class="gap2vh"></div>
+	   
+
+
+<div style="background-color: #2D9966; border: 1px solid yellow;">
+          <div class="gap6vh"></div>
+          		  
+		  
+		  
+<div class="tx1font" style="color: #ffffcc; font-weight: 650; padding-left: 2vw; padding-right: 2vw; text-decoration: underline; text-align: center;">🚀 Welcome to ProductSnap Demo
+</div>	
+	
+<div class="gap4vh"></div>
+<div class="txt2font" style="color: #ffffcc; font-weight: 600; padding-left: 2vw; padding-right: 2vw; text-align: center; ">
+Give your product a professional digital identity.
+</div>	
+<div class="gap3vh"></div>
+<div class="txt3font" style="color: white;  padding-left: 2vw; padding-right: 2vw;">
+ProductSnap transforms product information into a modern, easy-to-share web card that combines product images, important features, pricing details, and Manufacturer/Distributor information on a single attractive page.
+</div>	
+<div class="gap3vh"></div>
+<div class="txt3font" style="color: white;  padding-left: 2vw;  padding-right: 2vw;">
+This demo shows how your own product can be presented to customers, retailers, distributors, and business partners in a clear and engaging format that works beautifully on both smartphones and desktop devices.
+</div>	
+<div class="gap3vh"></div>
+<div class="txt3font" style="color: white; padding-left: 2vw; padding-right: 2vw;">
+Interested in creating a ProductSnap for your product? Contact us using any of the options provided in this demo, and we'll tailor the page to match your product and brand.
+</div>
+<div class="gap4vh"></div>
+<div class="txt3font" style="color: #ffffcc; font-weight: 600; padding-left: 2vw;  text-align: center; padding-right: 2vw; ">Free For Cost Strained & Struggling Entrepreneurs
+</div>
+<div class="gap4vh"></div>
+
+<div class="txt3font" style="text-align: center; font-weight: 600; padding-left: 2vw;">
+
+<a href="./Product-src.html" ><p style= "color:#ffffcc;">Tap here or copy/paste the link below in the browser to see sample</p></a>
+</div>		
+ <div class="gap4vh"></div> 
+<div class="txt3font" style="color: blue; font-weight: 600; padding-left: 2vw; text-align: center;">
+
+https://myprofile-page.github.io/Museum/Product-obj.html
+</div>		
+ <div class="gap4vh"></div> 
+</div>
+
+
+</div>
+   
+  </div>	   
+	   
+        
+	   </div>
+	   
+	
+
+	
+  
+   </div>
+  
+  <script>
+  
+  
+    
+ 
+   // Programmatic jumping without sliding
+   const scroller = document.getElementById('main-scroller');
+    const dotButtons = document.querySelectorAll('.dot-button');
+    const dropDown = document.getElementById('screen-jump');
+    const screens = document.querySelectorAll('.screen');
+
+    // Action: Programmatic jumping function to instantly bypass manual sliding
+    function jumpToScreen(targetId) {
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        // scrollIntoView instantly triggers the container's built-in smooth behavior
+        targetElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    }  
+ // Programmatic jumping without sliding   
+  
+  setTimeout(() => {
+    document.getElementById("swipeHint")?.remove();
+ }, 12000);
+  // Select the container and all image wrappers
+  const container = document.querySelector('.scroll-container');
+  const wrappers = document.querySelectorAll('.image-wrapper');
+  
+  let isScrolling = false; // Cooldown flag to prevent scrolling multi-steps at once
+
+  window.addEventListener('keydown', (event) => {
+    // Only intercept Up and Down arrow keys
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    
+    // Prevent default browser behavior (like sudden erratic page jumping)
+    event.preventDefault();
+
+    // If a scroll animation is already in progress, ignore the keystroke
+    if (isScrolling) return;
+
+    // Determine the current scroll position
+    const currentScroll = container.scrollTop;
+    const viewHeight = window.innerHeight;
+    
+    // Calculate which index the user is currently looking at
+    // Using Math.round handles any minor sub-pixel rendering discrepancies
+    let currentIndex = Math.round(currentScroll / viewHeight);
+    let targetIndex = currentIndex;
+
+    if (event.key === 'ArrowDown') {
+      // Move to the next image if we aren't at the end
+      if (currentIndex < wrappers.length - 1) {
+        targetIndex = currentIndex + 1;
+      }
+    } else if (event.key === 'ArrowUp') {
+      // Move to the previous image if we aren't at the beginning
+      if (currentIndex > 0) {
+        targetIndex = currentIndex - 1;
+      }
+    }
+
+    // If the target has changed, execute the smooth snap
+    if (targetIndex !== currentIndex) {
+      isScrolling = true;
+      
+      container.scrollTo({
+        top: targetIndex * viewHeight,
+        behavior: 'smooth'
+      });
+
+      // Match this timeout roughly to your CSS smooth scroll duration (e.g., 500ms)
+      // This prevents the "held down key" from breaking the layout alignment
+      setTimeout(() => {
+        isScrolling = false;
+      }, 500);
+    }
+  });
+  
+   window.addEventListener('load', () => {  
+ //  alert(navigator.userAgent);
+const ua = navigator.userAgent;
+let browserInfo = "Other";
+if (ua.includes("Edg/") || ua.includes("EdgiOS")) {
+    browserInfo = "Edge";
+	document.documentElement.classList.add("edge");
+}
+else if (ua.includes("Firefox/") || ua.includes("FxiOS")) {
+    browserInfo = "Firefox";
+	document.documentElement.classList.add("firefox");
+	
+}
+else if (ua.includes("Chrome/") || ua.includes("CriOS")) {
+    browserInfo = "Chrome";
+	document.documentElement.classList.add("chrome");
+}
+else if (ua.includes("Safari/")) {
+    browserInfo = "safari";
+	document.documentElement.classList.add("Safari");
+	
+	
+}
+console.log(browserInfo); 
+
+
+
+
+});  
+   
+</script>
+
+</body>
+</html>
